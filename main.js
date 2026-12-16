@@ -84,40 +84,36 @@
     [7,23,21],[28,30,28],[28,58,16],[15,72,26],[36,7,13],[65,6,25],[70,55,22],[91,25,28],[92,61,16],[6,53,14],[82,72,18],[72,32,12],[15,9,11],[60,82,9],[33,79,10]
   ].map(([x,y,w],i) => '<svg style="left:'+x+'%;top:'+y+'%;--size:'+w+'px;color:'+(i%3?'#ffdb54':'#fff9da')+';animation-delay:-'+(i*.73)+'s"><use href="#spark"/></svg>').join('');
 
-  const quotes = [
-    ['PIXELFORGE',6.24],['STONEBANK',-2.16],['SUNGRID',4.80],['VAXON',-3.52],
-    ['IRONWAVE',8.01],['DAILYBREW',2.43],['GOODMART',-5.82],['CRYPTOLINK',7.19],
-    ['STEELROOT',-1.36],['DEEPWELL',4.22],['NEXFORGE',-3.72],['WINDCORE',2.87]
-  ];
-  const tape = document.createElement('div');
-  tape.className = 'quotes';
-  tape.innerHTML = quotes.map(([ticker,n],i) => {
-    const points = Array.from({length:14},(_,k)=>{
-      const y = 17 - k + Math.sin(k*2.2+i)*3 + Math.sin(k+i*2)*2;
-      return (4*k)+','+Math.round(n>0?y:22-y);
-    });
-    return '<div class="quote '+(n>0?'positive':'negative')+'"><b>'+ticker+'</b><svg viewBox="0 0 52 22"><polyline points="'+points.join(' ')+'" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><strong>'+Math.abs(n).toFixed(2)+'%</strong></div>';
-  }).join('');
-  $('.feed').append(tape, tape.cloneNode(true));
-
-  const lessons = [
-    ['Before the bell', $('#step-title').textContent, $('#step-text').textContent],
-    ['Market close', 'Watch the suits.', 'Nine market moves play out from left to right. A heart improves the odds of a rise for every stock to its right. A spade does the opposite.'],
-    ['Showdown', 'Cash out or bluff.', 'Mark a card. Your rival sees your pick but can’t tell if you’re bluffing. If you both cash out on it, the larger holding wins. Bluff and the smaller one wins instead.']
-  ];
-  const stocks = [
-    ['StoneBank','spade','Long',1,-6.29],
-    ['PixelForge','diamond','Long',2,14.41],
-    ['SunGrid','heart','Short',1,3.83],
-    ['Vaxon','club','Short',3,-9.76],
-    ['IronWave','spade','Long',1,-2.08]
-  ];
   const pips = {
     spade: 'M3 0h1v1h1v1h1v1h1v2H4V4H3v1H0V3h1V2h1V1h1zM3 5h1v1h1v1H2V6h1z',
     diamond: 'M3 0h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h1V2h1V1h1z',
     heart: 'M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z',
     club: 'M2 0h3v2H4v1h1V2h2v3H5V4H4v2h1v1H2V6h1V4H2v1H0V2h2v1h1V2H2z'
   };
+  const moves = [
+    ['spade',2,6], ['diamond',6,2], ['heart',4,2], ['club',2,4]
+  ];
+  const tape = document.createElement('div');
+  tape.className = 'quotes';
+  const cycle = moves.map(([suit,rise,fall]) =>
+    '<div class="quote '+suit+'"><svg viewBox="0 0 7 7"><path d="'+pips[suit]+'"/></svg><b>'+suit+'</b>'+
+    '<strong class="positive">'+rise+'%</strong><strong class="negative">'+fall+'%</strong></div>'
+  ).join('');
+  tape.innerHTML = cycle.repeat(4);
+  $('.feed').append(tape, tape.cloneNode(true));
+
+  const lessons = [
+    ['Before the bell', $('#step-title').textContent, $('#step-text').textContent],
+    ['Market close', 'Watch the suits.', 'Nine market moves play out from left to right. When a heart moves, it improves the odds of a rise for every card to its right. A spade does the opposite.'],
+    ['Showdown', 'Cash out or bluff.', 'At the bell, mark a card and secretly choose to cash out or bluff. Your rival sees the mark. They can cash out on a card of their own or block you if they hold yours.']
+  ];
+  const cards = [
+    ['spade','Long',1,-6.46],
+    ['diamond','Long',2,14.39],
+    ['heart','Short',1,3.88],
+    ['club','Short',3,-9.76],
+    ['spade','Long',1,-2.20]
+  ];
   let step = 0;
   function lesson(index) {
     step = (index+lessons.length)%lessons.length;
@@ -126,13 +122,13 @@
     $('#step-title').textContent = title;
     $('#step-text').textContent = copy;
     $('.counter b').textContent = '0'+(step+1);
-    $('.hand').innerHTML = stocks.map(([name,suit,side,leverage,change],i) => {
+    $('.hand').innerHTML = cards.map(([suit,side,leverage,change],i) => {
       const marked = step===2 && i===1;
       const color = suit==='heart'||suit==='diamond' ? 'red':'black';
       const face = step===0 ? suit : (change>0?'+':'')+change.toFixed(2)+'%';
       const move = step===1 ? change>0?' up':' down' : '';
       const call = marked?'Marked':('<img alt="" src="assets/'+side.toLowerCase()+'.png">'+side+' '+leverage+'×');
-      return '<div class="stock '+color+move+(marked?' marked':'')+'"><div class="face"><span>'+name+'</span><svg viewBox="0 0 7 7"><path d="'+pips[suit]+'"/></svg><small>'+face+'</small></div><span class="call">'+call+'</span></div>';
+      return '<div class="stock '+color+move+(marked?' marked':'')+'"><div class="face"><span>Card '+(i+1)+'</span><svg viewBox="0 0 7 7"><path d="'+pips[suit]+'"/></svg><small>'+face+'</small></div><span class="call">'+call+'</span></div>';
     }).join('');
     if (!root.classList.contains('paused')) {
       $$('.face').forEach((card,i) => card.animate?.([

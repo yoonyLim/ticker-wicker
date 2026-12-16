@@ -117,7 +117,7 @@ h1 img{width:100%}
 .button:active,.controls button:active{transform:translateY(2px)}
 .outline:hover::before{background:#152949}
 
-/* Fictional stock feed */
+/* Possible price moves by suit */
 .tape{height:var(--tape);display:flex;background:#030a17;border-block:2px solid #263647}
 .tape-window{overflow:hidden;flex:1}
 .feed,.quotes,.quote{display:flex;align-items:center;white-space:nowrap;flex:none;height:100%}
@@ -125,11 +125,12 @@ h1 img{width:100%}
 @keyframes feed{to{transform:translateX(-50%)}}
 .quote{font:600 16px/1 var(--mono);gap:14px;letter-spacing:.01em;padding:0 26px}
 .quote::before{content:"";height:5px;width:5px;background:#47566e;margin-right:20px;rotate:45deg}
-.quote svg{width:54px;height:24px}
+.quote svg{width:21px;height:21px;shape-rendering:crispEdges}
+.quote.diamond svg,.quote.heart svg{color:var(--red)}
 .quote strong{display:flex;align-items:center;gap:7px}
 .quote strong::before{content:"";border-inline:6px solid transparent;border-bottom:10px solid currentColor}
-.negative strong::before{rotate:180deg}
-.quote b{color:#f3f0e6}
+.quote strong.negative::before{rotate:180deg}
+.quote b{color:#f3f0e6;text-transform:uppercase}
 .positive{color:var(--mint)}
 .negative{color:var(--red)}
 #motion{width:56px;color:#bed2e5;border-left:2px solid var(--rule)}
@@ -141,10 +142,10 @@ h1 img{width:100%}
 
 /* Chapters */
 .wrap{width:min(86%,1160px);margin:0 auto}
-#how,#faq,#modes{padding-block:clamp(86px,9vw,160px)}
+#how,#faq,#strategy{padding-block:clamp(86px,9vw,160px)}
 #how{background:linear-gradient(#071326,#061121)}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:clamp(32px,4vw,66px)}
-.eyebrow,.mode-tag,.table-caption,.board-info,.scores span{font:600 15px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.eyebrow,.table-caption,.board-info,.scores span{font:600 15px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .eyebrow{margin-bottom:20px;display:flex;align-items:center;gap:12px}
 .eyebrow::before{content:"";display:block;background:var(--gold);height:13px;width:13px;clip-path:polygon(33% 0,66% 0,66% 16%,84% 16%,84% 33%,100% 33%,100% 66%,84% 66%,84% 84%,66% 84%,66% 100%,33% 100%,33% 84%,16% 84%,16% 66%,0 66%,0 33%,16% 33%,16% 16%,33% 16%)}
 h2,h3{font-family:var(--display);line-height:.86}
@@ -177,7 +178,7 @@ h3{font-size:clamp(44px,4.3vw,66px)}
 .marked .call{color:var(--gold)}
 .lesson-copy{padding:34px 5% 40px;display:flex;align-items:center;justify-content:space-between;gap:5%}
 .explain{max-width:685px;min-height:150px}
-.explain p,article p:last-child,.questions p,.duel-message p{color:var(--muted);margin-top:15px}
+.explain p,.questions p,.duel-message p{color:var(--muted);margin-top:15px}
 .controls{display:flex;align-items:center;gap:22px;flex:none}
 .controls button{width:50px;height:50px;box-shadow:inset 0 0 0 2px #50637a;clip-path:var(--cut);background:#192b43}
 .controls button:hover{box-shadow:inset 0 0 0 2px var(--gold)}
@@ -185,11 +186,13 @@ h3{font-size:clamp(44px,4.3vw,66px)}
 .counter{font:600 16px var(--mono);color:#909fb5}
 .counter b{color:var(--paper)}
 .next-cta{margin-top:48px}
-#modes{background:#080e1b}
-.mode-list{display:grid;grid-template-columns:1fr 1fr;gap:4%}
-article img{margin-bottom:30px;width:100%}
-.mode-tag{margin-bottom:12px;font-size:14px}
-article p:last-child{max-width:51ch}
+#strategy{background:radial-gradient(ellipse at 28% 64%,#0a2034,transparent 65%),#080e1b}
+.showdown{display:grid;grid-template-columns:1.68fr 1fr;gap:5%;align-items:center}
+.showdown img{width:100%;clip-path:var(--cut)}
+.responses h3{font-size:clamp(38px,3.6vw,52px);color:var(--mint)}
+.responses>div+div{border-top:2px solid var(--rule);padding-top:24px;margin-top:24px}
+.responses>div+div h3{color:var(--red)}
+.responses p{margin-top:12px;color:var(--muted)}
 #faq{background:#091326;border-top:1px solid var(--rule)}
 #faq .wrap{display:grid;grid-template-columns:40% 1fr;gap:4%}
 details{border-block-end:2px solid var(--rule)}
@@ -290,6 +293,9 @@ dialog .button{min-width:0;flex:1;min-height:54px;font-size:26px}
   .stock small{font-size:11px}
   .section-head{align-items:flex-start;flex-direction:column}
   .lead{max-width:550px}
+  .showdown{grid-template-columns:1fr;gap:30px}
+  .responses{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+  .responses>div+div{border:0;margin:0;padding:0}
 }
 @media (max-width:740px), (max-width:1024px) and (max-aspect-ratio:4/5) {
   :root{--head:60px;--tape:46px;font-size:16px}
@@ -323,10 +329,10 @@ dialog .button{min-width:0;flex:1;min-height:54px;font-size:26px}
   .quote{font-size:13px;padding:0 14px;gap:9px}
   .quote::before{margin-right:8px}
   #motion{width:46px}
-  .quote svg{width:36px}
+  .quote svg{width:14px;height:14px}
   .eyebrow{font-size:13px;margin-bottom:14px}
   .eyebrow::before{width:11px;height:11px}
-  #how,#modes,#faq{padding:68px 0}
+  #how,#strategy,#faq{padding:68px 0}
   .wrap{width:89%}
   h2{font-size:clamp(49px,12.5vw,76px)}
   h3{font-size:42px}
@@ -345,9 +351,7 @@ dialog .button{min-width:0;flex:1;min-height:54px;font-size:26px}
   .explain p{margin-top:10px;line-height:1.5}
   .next-cta{margin-top:32px}
   .next-cta .button,.closing .button{padding-inline:30px}
-  .mode-list,#faq .wrap{display:flex;flex-direction:column;gap:42px}
-  article img{margin-bottom:21px}
-  .mode-tag{font-size:12px;margin-bottom:10px}
+  #faq .wrap{display:flex;flex-direction:column;gap:42px}
   #faq h2 br{display:none}
   #faq h2{white-space:normal}
   .closing{gap:21px;padding:30px 10px 130px}
@@ -364,6 +368,10 @@ dialog .button{min-width:0;flex:1;min-height:54px;font-size:26px}
   .scores span{font-size:10px}
   .options button{min-height:42px}
   .scores{padding-bottom:14px;margin-bottom:16px}
+}
+@media(max-width:600px){
+  .responses{grid-template-columns:1fr;gap:24px}
+  .responses>div+div{border-top:2px solid var(--rule);padding-top:24px}
 }
 @media(max-width:480px){
   .settings{gap:5px}

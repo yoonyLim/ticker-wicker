@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050e20">
-  <title>Ticker Wicker • A stock market roguelite</title>
-  <meta name="description" content="Read the market. Bluff your rival. Discover Ticker Wicker, a stock market roguelite for PC, and play a one-card duel in your browser.">
+  <title>Ticker Wicker • A two-player stock market duel</title>
+  <meta name="description" content="Go long or short on five shared stock cards. Hide your stake, read your rival and bluff your way to a payout in Ticker Wicker. Try a one-card duel in your browser.">
   <link rel="icon" href="assets/coin.png">
   <link rel="preload" href="assets/skyline.webp" as="image">
   <link rel="stylesheet" href="style.css">
@@ -36,7 +36,7 @@
       <nav id="nav" aria-label="Main">
         <a href="#overview" aria-current="location">Overview</a>
         <a href="#how">How to play</a>
-        <a href="#modes">Game modes</a>
+        <a href="#strategy">Showdown</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="settings">
@@ -69,7 +69,7 @@
           </div>
           <div class="intro">
             <h1><img src="assets/logotype.png" width="752" height="360" alt="Ticker Wicker" fetchpriority="high"></h1>
-            <p>A stock market roguelite with a poker face.</p>
+            <p>A stock market duel with a poker face.</p>
             <div class="actions">
               <button class="button gold try"><svg aria-hidden="true"><use href="#play"/></svg>Try a round</button>
               <a class="button outline" href="#how">How to play<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -92,7 +92,7 @@
             <p class="eyebrow">How to play</p>
             <h2 id="how-title">Read the market.<br><em>Read your rival.</em></h2>
           </div>
-          <p class="lead">Each of the five cards is a stock. You have nine market moves until the closing bell. In a duel, only the cash you take off the table counts.</p>
+          <p class="lead">Two players start with five shared stock cards. Recover the most cash in ten rounds to win. Unspent cash and unsold shares don’t count.</p>
         </div>
         <div class="lesson reveal" role="region" aria-roledescription="carousel" aria-label="Inside a duel">
           <div class="felt" aria-hidden="true">
@@ -116,27 +116,27 @@
         </div>
       </div>
     </section>
-    <section id="modes" aria-labelledby="modes-title">
+    <section id="strategy" aria-labelledby="strategy-title">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">Game modes</p>
-            <h2 id="modes-title">Pick your table.</h2>
+            <p class="eyebrow">Showdown</p>
+            <h2 id="strategy-title">Call their <em>bluff.</em></h2>
           </div>
+          <p class="lead">Your rival marks the diamond. You own it too. Are they cashing out, or are they baiting you into a block?</p>
         </div>
-        <div class="mode-list">
-          <article class="reveal">
-            <img loading="lazy" src="assets/solo.webp" alt="A lone trader follows a glowing chart above the city at night." width="1672" height="941">
-            <p class="mode-tag">1 player</p>
-            <h3>Solo run</h3>
-            <p>Start with a loan. Earn a chip each round and stack up to 5× leverage on a stock. Between rounds, add a new company to your hand or drop one to free up cash.</p>
-          </article>
-          <article class="reveal">
-            <img loading="lazy" src="assets/duel.webp" alt="A bull and a bear size each other up across a table covered in chips." width="1672" height="941">
-            <p class="mode-tag">2 players · Pass and play</p>
-            <h3>Local duel</h3>
-            <p>Pass the screen, hide your stakes and take turns calling the shots. Bank the most cash in ten rounds to win. Tied? Play on as long as someone still has a stake or can buy a share.</p>
-          </article>
+        <div class="showdown reveal">
+          <img loading="lazy" src="assets/duel.webp" alt="A bull and a bear size each other up across a table covered in cards and chips." width="1672" height="941">
+          <div class="responses">
+            <div>
+              <h3>Cash out</h3>
+              <p>Go for the diamond. If you both cash out, the larger holding wins. If your rival bluffs, the smaller one wins. A tie pays you both.</p>
+            </div>
+            <div>
+              <h3>Block</h3>
+              <p>Stop a real cash-out and your rival loses their stake on the diamond. Block a bluff and they take yours.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -150,11 +150,11 @@
           </details>
           <details>
             <summary>What do the chips do?</summary>
-            <p>Chips let you amplify a position up to 5×. A 4% rise on a 5× long gives you a 20% gain. A 4% fall costs you 20%. In a duel, a leveraged position that closes down 90% or more is wiped out.</p>
+            <p>Chips let you amplify a position up to 5×. A 4% rise on a 5× long gives you a 20% gain. A 4% fall costs you 20%. A leveraged position that closes down 90% or more is wiped out.</p>
           </details>
           <details>
-            <summary>How can a bluff win?</summary>
-            <p>When both players cash out on the same card, the larger holding wins. If the leader secretly bluffs, the smaller holding wins instead. Equal holdings pay both players. If the other player tries to block a bluff, their holding goes to the bluffer.</p>
+            <summary>What if we’re tied after ten rounds?</summary>
+            <p>Play on until one of you ends a round with more recovered cash. If you’re still tied and neither player holds a stock or can afford a share, the duel ends in a draw.</p>
           </details>
           <details>
             <summary>Is there real money involved?</summary>
@@ -162,7 +162,7 @@
           </details>
           <details>
             <summary>Where can I play?</summary>
-            <p>Ticker Wicker is in development for PC. You can <button class="inline try">try a one-card duel</button> right here in your browser. It’s a simplified preview of the closing bell.</p>
+            <p>Ticker Wicker is in development. You can <button class="inline try">try a one-card duel</button> right here in your browser. It’s a simplified preview of the closing bell.</p>
           </details>
         </div>
       </div>
@@ -185,8 +185,8 @@
       <p>One-card duel <span>· Preview</span></p>
       <button id="exit" aria-label="Close preview" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     </div>
-    <div class="board" aria-label="PixelForge market chart" role="group">
-      <div class="board-info"><span>PixelForge</span><span id="price">₩50,000</span></div>
+    <div class="board" aria-label="Market chart for Card 2, the diamond" role="group">
+      <div class="board-info"><span>Card 2 · Diamond</span><span id="price">₩50,000</span></div>
       <svg id="chart" viewBox="0 0 420 88" aria-hidden="true" preserveAspectRatio="none"></svg>
       <div class="board-info"><span id="change">Opening price</span><span id="tick">Move 0 / 9</span></div>
     </div>
