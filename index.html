@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050e20">
+  <title>Ticker Wicker • A stock market roguelite</title>
+  <meta name="description" content="Read the market. Bluff your rival. Discover Ticker Wicker, a stock market roguelite for PC, and play a one-card duel in your browser.">
+  <link rel="icon" href="assets/coin.png">
+  <link rel="preload" href="assets/skyline.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sound.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="duel.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="brand" viewBox="0 0 32 31">
+      <path fill="#ff5c61" d="M4 13h2v18H4zM1 16h8v11H1z"/>
+      <path fill="#ffc644" d="M15 6h2v21h-2zm-3 4h8v13h-8z"/>
+      <path fill="#55f2b8" d="M26 0h2v20h-2zm-3 4h8v12h-8z"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 14 16"><path d="M1 0h2v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H1z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M7 0h2v11h2V9h2V7h2v4h-2v2h-2v2H9v1H7v-1H5v-2H3v-2H1V7h2v2h2v2h2z"/></symbol>
+    <symbol id="right" viewBox="0 0 16 16"><path d="M5 1h3v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H5v-3h2v-2h2V6H7V4H5z"/></symbol>
+    <symbol id="close" viewBox="0 0 14 14"><path d="M0 0h3v2h2v2h4V2h2V0h3v3h-2v2h-2v4h2v2h2v3h-3v-2H9v-2H5v2H3v2H0v-3h2V9h2V5H2V3H0z"/></symbol>
+    <symbol id="spark" viewBox="0 0 11 13"><path d="M5 0h1v3h1v2h2v1h2v1H9v1H7v2H6v3H5v-3H4V8H2V7H0V6h2V5h2V3h1z"/></symbol>
+  </svg>
+  <a class="skip" href="#how">Skip to gameplay</a>
+  <header id="header">
+    <div class="bar">
+      <a href="#overview" class="brand" aria-label="Ticker Wicker home">
+        <svg aria-hidden="true"><use href="#brand"/></svg>
+        <span>Ticker <em>Wicker</em></span>
+      </a>
+      <nav id="nav" aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#how">How to play</a>
+        <a href="#modes">Game modes</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="settings">
+        <button id="audio" aria-label="Sound" aria-pressed="false" title="Toggle music and sound effects">
+          <svg viewBox="0 0 24 18" aria-hidden="true">
+            <path d="M0 5h5V3h2V1h3v16H7v-2H5v-2H0z"/>
+            <path class="mute" d="M14 5h2v2h2v4h-2v2h-2v-2h2V7h-2zm4 2h2V5h2v2h-2v4h2v2h-2v-2h-2z"/>
+            <path class="sound" d="M13 5h2v2h2v4h-2v2h-2v-2h2V7h-2zm4-4h2v2h2v2h2v8h-2v2h-2v2h-2v-2h2v-2h2V5h-2V3h-2z"/>
+          </svg>
+          <span>Sound off</span>
+        </button>
+        <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="overview" class="opening" aria-label="Overview">
+      <div class="hero">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="graphs" aria-hidden="true"></div>
+        <div class="stage">
+          <div class="props" aria-hidden="true">
+            <div class="ace bull"><div></div></div>
+            <div class="ace bear"><div></div></div>
+            <img alt="" src="assets/coin.png" class="coin c1">
+            <img alt="" src="assets/coin.png" class="coin c2">
+            <img alt="" src="assets/long.png" class="chip redchip">
+            <img alt="" src="assets/short.png" class="chip blackchip">
+            <div id="glints"></div>
+          </div>
+          <div class="intro">
+            <h1><img src="assets/logotype.png" width="752" height="360" alt="Ticker Wicker" fetchpriority="high"></h1>
+            <p>A stock market roguelite with a poker face.</p>
+            <div class="actions">
+              <button class="button gold try"><svg aria-hidden="true"><use href="#play"/></svg>Try a round</button>
+              <a class="button outline" href="#how">How to play<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tape">
+        <div class="tape-window" aria-hidden="true"><div class="feed"></div></div>
+        <button id="motion" aria-label="Pause animations" title="Pause animations">
+          <svg class="pause" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1h4v14H1zm8 0h4v14H9z"/></svg>
+          <svg class="resume" aria-hidden="true"><use href="#play"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">How to play</p>
+            <h2 id="how-title">Read the market.<br><em>Read your rival.</em></h2>
+          </div>
+          <p class="lead">Each of the five cards is a stock. You have nine market moves until the closing bell. In a duel, only the cash you take off the table counts.</p>
+        </div>
+        <div class="lesson reveal" role="region" aria-roledescription="carousel" aria-label="Inside a duel">
+          <div class="felt" aria-hidden="true">
+            <div class="table-caption"><span>Duel</span><span id="moment">Before the bell</span></div>
+            <div class="hand"></div>
+          </div>
+          <div class="lesson-copy">
+            <div class="explain" aria-live="polite" aria-atomic="true">
+              <h3 id="step-title">Pick a side.</h3>
+              <p id="step-text">Go long if you expect a stock to rise. Go short if you think it’ll fall. Your rival sees your call and your leverage. Your stake stays secret.</p>
+            </div>
+            <div class="controls">
+              <button id="prev" aria-label="Previous step"><svg aria-hidden="true"><use href="#right"/></svg></button>
+              <span class="counter"><b>01</b> / 03</span>
+              <button id="next" aria-label="Next step"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="next-cta">
+          <button class="button gold try"><svg aria-hidden="true"><use href="#play"/></svg>Try a round</button>
+        </div>
+      </div>
+    </section>
+    <section id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Game modes</p>
+            <h2 id="modes-title">Pick your table.</h2>
+          </div>
+        </div>
+        <div class="mode-list">
+          <article class="reveal">
+            <img loading="lazy" src="assets/solo.webp" alt="A lone trader follows a glowing chart above the city at night." width="1672" height="941">
+            <p class="mode-tag">1 player</p>
+            <h3>Solo run</h3>
+            <p>Start with a loan. Earn a chip each round and stack up to 5× leverage on a stock. Between rounds, add a new company to your hand or drop one to free up cash.</p>
+          </article>
+          <article class="reveal">
+            <img loading="lazy" src="assets/duel.webp" alt="A bull and a bear size each other up across a table covered in chips." width="1672" height="941">
+            <p class="mode-tag">2 players · Pass and play</p>
+            <h3>Local duel</h3>
+            <p>Pass the screen, hide your stakes and take turns calling the shots. Bank the most cash in ten rounds to win. Tied? Play on as long as someone still has a stake or can buy a share.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap reveal">
+        <div><p class="eyebrow">FAQ</p><h2 id="faq-title">Before <br>the bell.</h2></div>
+        <div class="questions">
+          <details>
+            <summary>Do I need to know how stocks work?</summary>
+            <p>Start with one question. Will the stock go up or down? Watch the suits for clues. When a heart moves, it improves the odds of a rise for every card to its right. A spade lowers them.</p>
+          </details>
+          <details>
+            <summary>What do the chips do?</summary>
+            <p>Chips let you amplify a position up to 5×. A 4% rise on a 5× long gives you a 20% gain. A 4% fall costs you 20%. In a duel, a leveraged position that closes down 90% or more is wiped out.</p>
+          </details>
+          <details>
+            <summary>How can a bluff win?</summary>
+            <p>When both players cash out on the same card, the larger holding wins. If the leader secretly bluffs, the smaller holding wins instead. Equal holdings pay both players. If the other player tries to block a bluff, their holding goes to the bluffer.</p>
+          </details>
+          <details>
+            <summary>Is there real money involved?</summary>
+            <p>No. The market, the money and every trade in Ticker Wicker are part of the game.</p>
+          </details>
+          <details>
+            <summary>Where can I play?</summary>
+            <p>Ticker Wicker is in development for PC. You can <button class="inline try">try a one-card duel</button> right here in your browser. It’s a simplified preview of the closing bell.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="closing" aria-label="Play a sample">
+      <h2>Your call.</h2>
+      <button class="button gold try"><svg aria-hidden="true"><use href="#play"/></svg>Try a round</button>
+    </section>
+  </main>
+  <footer>
+    <a href="#overview" class="brand" aria-label="Ticker Wicker home">
+      <svg aria-hidden="true"><use href="#brand"/></svg><span>Ticker <em>Wicker</em></span>
+    </a>
+    <p>© 2026 Ticker Wicker</p>
+    <a class="top" href="#overview">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog id="duel" aria-labelledby="duel-title">
+    <div class="duel-head">
+      <p>One-card duel <span>· Preview</span></p>
+      <button id="exit" aria-label="Close preview" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="board" aria-label="PixelForge market chart" role="group">
+      <div class="board-info"><span>PixelForge</span><span id="price">₩50,000</span></div>
+      <svg id="chart" viewBox="0 0 420 88" aria-hidden="true" preserveAspectRatio="none"></svg>
+      <div class="board-info"><span id="change">Opening price</span><span id="tick">Move 0 / 9</span></div>
+    </div>
+    <div class="decision">
+      <div class="scores">
+        <div><span id="you">You · Long 1×</span><b id="own"></b></div>
+        <div><span>Rival · Short 2×</span><b id="theirs">Hidden</b></div>
+      </div>
+      <div class="duel-message" role="status" aria-atomic="true">
+        <h2 tabindex="-1" id="duel-title">Pick a side.</h2>
+        <p id="instruction"></p>
+      </div>
+      <div id="order">
+        <div class="options" role="group" aria-label="Direction">
+          <button data-side="1" aria-pressed="true">Long ↑</button>
+          <button data-side="-1" aria-pressed="false">Short ↓</button>
+        </div>
+        <div class="options" role="group" aria-label="Leverage" id="gears">
+          <button aria-pressed="true">1×</button><button aria-pressed="false">2×</button><button aria-pressed="false">3×</button><button aria-pressed="false">4×</button><button aria-pressed="false">5×</button>
+        </div>
+        <button class="button gold" id="open-market">Open market</button>
+      </div>
+      <div id="showdown" hidden>
+        <button class="button gold" id="cash">Cash out</button>
+        <button class="button outline" id="bluff">Bluff</button>
+      </div>
+      <div id="result" hidden>
+        <button class="button gold" id="retry">Play again</button>
+        <button class="button outline" id="leave">Done</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
